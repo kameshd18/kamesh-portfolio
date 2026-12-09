@@ -16,7 +16,7 @@ export default function ProjectsPage() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {PROJECTS.map((project, idx) => (
           <motion.a
             key={project.id}
@@ -28,7 +28,7 @@ export default function ProjectsPage() {
             transition={{ duration: 0.45, delay: idx * 0.08 }}
             whileHover={{ y: -6 }}
             className={`group rounded-3xl bg-slate-900/75 border border-white/10 hover:border-cyan-400/50 backdrop-blur-xl p-6 flex flex-col justify-between transition-all shadow-xl ${
-              project.wide ? 'lg:col-span-3' : ''
+              project.wide ? 'lg:col-span-2' : ''
             }`}
           >
             <div className="space-y-4">
