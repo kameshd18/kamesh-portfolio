@@ -6,26 +6,26 @@ An interactive, multi-page developer portfolio for **Kamesh D** (AI & ML Enginee
 
 ## Features
 
-- **Interactive Particle Network & 3D Hero:** Fullscreen HTML5 `<canvas>` particle mesh with cursor repulsion alongside a rotating Three.js wireframe icosahedron/octahedron in the hero section and page-themed ambient gradient orbs.
-- **Smooth Multi-View Navigation:** Switch between 6 views using the top glassmorphic header, mobile navigation drawer, bottom pill dock, `ArrowLeft` / `ArrowRight` keyboard shortcuts, or horizontal touch swipes.
+- **Interactive Particle Network & 3D Hero:** Fullscreen HTML5 `<canvas>` particle mesh with cursor repulsion and page-accent line tinting alongside a lazily loaded rotating Three.js wireframe icosahedron/octahedron in the hero section. Respects `prefers-reduced-motion`.
+- **URL Hash Routing & Multi-Input Navigation:** Shareable URL hashes (`#overview`, `#projects`, `#skills`, `#resume`, `#profiles`, `#contact`) synchronized with browser Back/Forward history, a top glassmorphic header, mobile drawer, bottom pill dock, `ArrowLeft` / `ArrowRight` keyboard shortcuts, and horizontal touch swipes.
 - **6 Portfolio Sections:**
   1. **Overview:** Profile summary, contact strip, quick stats, education history, internship experience, certifications, and key achievements.
-  2. **Projects:** Featured engineering projects with metrics, tech stacks, direct GitHub repository links, and an inline link editor:
+  2. **Projects:** Featured engineering projects with metrics, tech stacks, and direct GitHub repository links:
      - *Accessible E-Commerce Platform for Visually Impaired* (Voice commands, NLP, Django, TensorFlow/PyTorch)
      - *TooProductive – All-in-One Productivity Platform* (18+ modules, React, TypeScript, Node.js, Prisma, PostgreSQL)
      - *AI-Powered Virtual Mouse Using Hand Gesture Recognition* (Python, OpenCV, MediaPipe, PyAutoGUI)
      - *Optimizing Fetal Health Prediction Using CNN with Dropout* (TensorFlow CNN, FastAPI, MERN portal)
   3. **Skills:** Categorized skill cards with animated proficiency bars across AI/ML, Programming & Databases, Cloud/RPA/Dev Tools, and Finance/Analytics.
-  4. **Resume & Deployment:** One-click download of `public/Kamesh D_Resume.pdf`, browser-persisted custom PDF upload & live `<iframe>` preview (`localStorage`), inline resume view, and a standalone `index.html` exporter for static hosting.
+  4. **Resume:** Single-source-of-truth resume view synced with `PROFILE` and `PROJECTS`, interactive toggle between Formatted View and embedded PDF Preview, plus one-click download of `public/Kamesh D_Resume.pdf`.
   5. **Profiles:** Links to GitHub, LeetCode, SkillRack, and LinkedIn.
-  6. **Contact:** Copy-to-clipboard email, LinkedIn/GitHub cards, and a validated contact form UI.
+  6. **Contact:** Copy-to-clipboard email, LinkedIn/GitHub cards, and a validated contact form supporting direct Web3Forms delivery (`VITE_WEB3FORMS_KEY`) with a pre-filled `mailto:` fallback.
 
 ---
 
 ## Tech Stack
 
-- **Frontend:** React 18 (`^18.3.1`), Vite 6 (`^6.0.3`)
-- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`), Google Sans typography
+- **Frontend:** React 18 (`^18.3.1`), Vite 6 (`^6.0.3`) with code-split vendor chunks and lazy-loaded pages
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`), Google Sans typography + monospace badges
 - **Animations & 3D:** Framer Motion (`^11.15.0`), Three.js (`^0.170.0`)
 - **Icons:** Lucide React (`^0.468.0`)
 
@@ -36,14 +36,30 @@ An interactive, multi-page developer portfolio for **Kamesh D** (AI & ML Enginee
 ```text
 kamesh-portfolio/
 ├── public/
-│   └── Kamesh D_Resume.pdf   # Default downloadable resume PDF
+│   ├── favicon.svg                     # Custom KD SVG favicon
+│   └── Kamesh D_Resume.pdf             # Downloadable PDF resume
 ├── src/
-│   ├── App.jsx               # Portfolio data, 3D/canvas visuals, 6 pages, and app shell
-│   ├── index.css             # Tailwind CSS v4 import and base styles
-│   └── main.jsx              # React entry point
-├── index.html                # HTML template and Google Sans font import
-├── package.json              # Scripts and dependencies
-└── vite.config.js            # Vite + React + Tailwind v4 configuration
+│   ├── components/
+│   │   ├── BottomDock.jsx              # Floating bottom section switcher
+│   │   ├── Navbar.jsx                  # Responsive top navigation bar & mobile drawer
+│   │   ├── ParticleNetworkBackground.jsx
+│   │   └── SubtleHero3D.jsx            # Lazy-loaded Three.js wireframe accent
+│   ├── data/
+│   │   └── portfolioData.js            # Profile, projects, skills, profiles, and routes
+│   ├── pages/
+│   │   ├── CodingProfilesPage.jsx
+│   │   ├── ContactSocialsPage.jsx
+│   │   ├── OverviewPage.jsx
+│   │   ├── ProjectsPage.jsx
+│   │   ├── ResumePage.jsx
+│   │   └── SkillsPage.jsx
+│   ├── App.jsx                         # App shell, hash routing, and MotionConfig
+│   ├── index.css                       # Tailwind CSS v4 import and base styles
+│   └── main.jsx                        # React entry point
+├── .env.example                        # Optional VITE_WEB3FORMS_KEY config
+├── index.html                          # SEO/Open Graph meta tags and font import
+├── package.json                        # Scripts and dependencies
+└── vite.config.js                      # Vite + React + Tailwind v4 + manualChunks
 ```
 
 ---
@@ -61,19 +77,26 @@ kamesh-portfolio/
    npm install
    ```
 
-2. **Start the development server:**
+2. **(Optional) Enable direct in-page contact form submissions:**
+   Copy `.env.example` to `.env` and set your [Web3Forms](https://web3forms.com) access key:
+   ```env
+   VITE_WEB3FORMS_KEY=your_access_key_here
+   ```
+   Without this key, the contact form automatically opens the visitor's default email app with a pre-filled draft.
+
+3. **Start the development server:**
    ```bash
    npm run dev
    ```
    Open the local URL printed by Vite (typically `http://localhost:5173`).
 
-3. **Build for production:**
+4. **Build for production:**
    ```bash
    npm run build
    ```
-   Outputs the production bundle to `dist/`.
+   Outputs the code-split production bundle to `dist/`.
 
-4. **Preview the production build locally:**
+5. **Preview the production build locally:**
    ```bash
    npm run preview
    ```
@@ -82,6 +105,6 @@ kamesh-portfolio/
 
 ## Customization & Hosting
 
-- **Profile, Projects & Skills:** Update the `PROFILE`, `PROJECTS`, `SKILL_CATEGORIES`, `CODING_PROFILES`, and `SOCIAL_LINKS` constants in `src/App.jsx`.
-- **Resume PDF:** Replace `public/Kamesh D_Resume.pdf` with your latest resume (keeping the same filename or updating the reference in `ResumePage` inside `src/App.jsx`).
-- **Hosting:** Push this repository to GitHub and import it into **Vercel** or **Netlify** (build command: `npm run build`, output directory: `dist`), or upload the `dist/` folder directly to Netlify Drop / GitHub Pages.
+- **Profile, Projects & Skills:** Edit `src/data/portfolioData.js`.
+- **Resume PDF:** Replace `public/Kamesh D_Resume.pdf` with your latest resume.
+- **Hosting:** Push this repository to GitHub and import it into **Vercel** or **Netlify** (build command: `npm run build`, output directory: `dist`).
