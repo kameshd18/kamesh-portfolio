@@ -134,8 +134,8 @@ export const PROJECTS = [
     tech: ['React', 'TypeScript', 'Node.js', 'Express.js', 'Prisma ORM', 'PostgreSQL', 'Vercel', 'Render'],
     metrics: ['18+ Modules', 'Cloud PostgreSQL', 'AI Assistant'],
     accent: '#00f0ff',
-    repoPath: 'kameshd18/TooProductive',
-    githubUrl: 'https://github.com/kameshd18/TooProductive',
+    repoPath: 'kameshd18/TooProductive-All-in-one-productivityplatform',
+    githubUrl: 'https://github.com/kameshd18/TooProductive-All-in-one-productivityplatform',
   },
   {
     id: 'virtual-mouse',
@@ -151,8 +151,8 @@ export const PROJECTS = [
     tech: ['Python', 'OpenCV', 'MediaPipe', 'PyAutoGUI', 'NumPy'],
     metrics: ['< 0.1s Latency', '90–95% Accuracy', 'Real-Time CV'],
     accent: '#8b5cf6',
-    repoPath: 'kameshd18/AI-Virtual-Mouse',
-    githubUrl: 'https://github.com/kameshd18/AI-Virtual-Mouse',
+    repoPath: 'kameshd18/AI-Powered-Virtual-Mouse-Using-Hand-Gesture-Recognition',
+    githubUrl: 'https://github.com/kameshd18/AI-Powered-Virtual-Mouse-Using-Hand-Gesture-Recognition',
   },
   {
     id: 'fetal-health',
@@ -167,8 +167,8 @@ export const PROJECTS = [
     tech: ['Python', 'TensorFlow', 'CNN', 'FastAPI', 'MongoDB', 'Express', 'React', 'Node.js'],
     metrics: ['3-Class CNN', 'FastAPI Inference', 'MERN Portal'],
     accent: '#10b981',
-    repoPath: 'kameshd18/Fetal-Health-Prediction-CNN',
-    githubUrl: 'https://github.com/kameshd18/Fetal-Health-Prediction-CNN',
+    repoPath: 'kameshd18/Optimizing-Fetal-Health-Prediction-Using-CNN-with-Dropout',
+    githubUrl: 'https://github.com/kameshd18/Optimizing-Fetal-Health-Prediction-Using-CNN-with-Dropout',
   },
 ];
 
