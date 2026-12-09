@@ -15,6 +15,7 @@ An interactive, multi-page developer portfolio for **Kamesh D** (AI & ML Enginee
      - *TooProductive – All-in-One Productivity Platform* (18+ modules, React, TypeScript, Node.js, Prisma, PostgreSQL)
      - *AI-Powered Virtual Mouse Using Hand Gesture Recognition* (Python, OpenCV, MediaPipe, PyAutoGUI)
      - *Optimizing Fetal Health Prediction Using CNN with Dropout* (TensorFlow CNN, FastAPI, MERN portal)
+     - *Diabetes Health Prediction and Analysis* (Python, Scikit-Learn, Random Forest, XGBoost, EDA)
   3. **Skills:** Categorized skill cards with animated proficiency bars across AI/ML, Programming & Databases, Cloud/RPA/Dev Tools, and Finance/Analytics.
   4. **Resume:** Single-source-of-truth resume view synced with `PROFILE` and `PROJECTS`, interactive toggle between Formatted View and embedded PDF Preview, plus one-click download of `public/Kamesh D_Resume.pdf`.
   5. **Profiles:** Links to GitHub, LeetCode, SkillRack, and LinkedIn.
