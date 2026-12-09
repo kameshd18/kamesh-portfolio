@@ -170,6 +170,22 @@ export const PROJECTS = [
     repoPath: 'kameshd18/Optimizing-Fetal-Health-Prediction-Using-CNN-with-Dropout',
     githubUrl: 'https://github.com/kameshd18/Optimizing-Fetal-Health-Prediction-Using-CNN-with-Dropout',
   },
+  {
+    id: 'diabetes-prediction',
+    title: 'Diabetes Health Prediction and Analysis',
+    tagline: 'End-to-End Clinical ML Pipeline & Comparative Evaluation',
+    description:
+      'Built an end-to-end machine learning pipeline for diabetes diagnosis covering data preprocessing, exploratory data analysis (EDA), feature engineering, and evaluation across Logistic Regression, Random Forest, and XGBoost classifiers.',
+    resumeBullets: [
+      'Developed a diabetes prediction pipeline with data preprocessing, EDA, feature engineering, and automated evaluation reports.',
+      'Benchmarked Logistic Regression, Random Forest (91.22% accuracy), and XGBoost (91.76% accuracy, 98.41% ROC AUC).',
+    ],
+    tech: ['Python', 'Scikit-Learn', 'XGBoost', 'Random Forest', 'Logistic Regression', 'Pandas', 'EDA'],
+    metrics: ['91.76% XGBoost Acc', '98.41% ROC AUC', '3 ML Models'],
+    accent: '#f59e0b',
+    repoPath: 'kameshd18/Diabetes_Health_Prediction_and_Analysis_',
+    githubUrl: 'https://github.com/kameshd18/Diabetes_Health_Prediction_and_Analysis_',
+  },
 ];
 
 export const SKILL_CATEGORIES = [
