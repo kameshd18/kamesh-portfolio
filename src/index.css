@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+* {
+  font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  background-color: #05070f;
+  color: #f1f5f9;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
