@@ -19,7 +19,7 @@ An interactive, multi-page developer portfolio for **Kamesh D** (AI & ML Enginee
   3. **Skills:** Categorized skill cards with animated proficiency bars across AI/ML, Programming & Databases, Cloud/RPA/Dev Tools, and Finance/Analytics.
   4. **Resume:** Single-source-of-truth resume view synced with `PROFILE` and `PROJECTS`, interactive toggle between Formatted View and embedded PDF Preview, plus one-click download of `public/Kamesh D_Resume.pdf`.
   5. **Profiles:** Links to GitHub, LeetCode, SkillRack, and LinkedIn.
-  6. **Contact:** Copy-to-clipboard email, LinkedIn/GitHub cards, and a validated contact form supporting direct Web3Forms delivery (`VITE_WEB3FORMS_KEY`) with a pre-filled `mailto:` fallback.
+  6. **Contact:** Copy-to-clipboard email, LinkedIn/GitHub cards, and a validated contact form wired to **Netlify Forms** (`public/__forms.html`) on production, with optional Web3Forms (`VITE_WEB3FORMS_KEY`) and local `mailto:` fallback.
 
 ---
 
@@ -37,6 +37,7 @@ An interactive, multi-page developer portfolio for **Kamesh D** (AI & ML Enginee
 ```text
 kamesh-portfolio/
 ├── public/
+│   ├── __forms.html                  # Netlify Forms static detection skeleton
 │   ├── favicon.svg                     # Custom KD SVG favicon
 │   └── Kamesh D_Resume.pdf             # Downloadable PDF resume
 ├── src/
