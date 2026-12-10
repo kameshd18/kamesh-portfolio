@@ -21,7 +21,7 @@ function SocialIcon({ type }) {
 }
 
 export default function ContactSocialsPage() {
-  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
+  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '', botField: '' });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // 'idle' | 'sending' | 'sent' | 'mailto'
   const [submitError, setSubmitError] = useState('');
@@ -43,6 +43,10 @@ export default function ContactSocialsPage() {
   const buildMailtoUrl = () => {
     const body = `Hi Kamesh,\n\n${form.message.trim()}\n\n--\n${form.name.trim()} (${form.email.trim()})`;
     return `mailto:${PROFILE.email}?subject=${encodeURIComponent(form.subject.trim())}&body=${encodeURIComponent(body)}`;
+  };
+
+  const resetForm = () => {
+    setForm({ name: '', email: '', subject: '', message: '', botField: '' });
   };
 
   const handleSubmit = async (e) => {
@@ -69,10 +73,41 @@ export default function ContactSocialsPage() {
           throw new Error(data.message || 'Unable to send message right now.');
         }
         setStatus('sent');
-        setForm({ name: '', email: '', subject: '', message: '' });
+        resetForm();
       } catch (err) {
         setStatus('idle');
         setSubmitError(err.message || 'Failed to send message. Please use direct email below.');
+      }
+      return;
+    }
+
+    const isLocalDev = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+    if (!isLocalDev) {
+      setStatus('sending');
+      try {
+        const payload = new URLSearchParams({
+          'form-name': 'contact',
+          'bot-field': form.botField,
+          name: form.name.trim(),
+          email: form.email.trim(),
+          subject: form.subject.trim(),
+          message: form.message.trim(),
+        });
+        const res = await fetch('/__forms.html', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: payload.toString(),
+        });
+        if (!res.ok) {
+          throw new Error(`Submission returned status ${res.status}`);
+        }
+        setStatus('sent');
+        resetForm();
+      } catch (err) {
+        setStatus('idle');
+        setSubmitError(
+          `Could not submit form automatically (${err.message}). You can email ${PROFILE.email} directly.`
+        );
       }
       return;
     }
@@ -81,7 +116,7 @@ export default function ContactSocialsPage() {
     setMailtoHref(url);
     window.location.href = url;
     setStatus('mailto');
-    setForm({ name: '', email: '', subject: '', message: '' });
+    resetForm();
   };
 
   const copyEmail = () => {
@@ -192,7 +227,7 @@ export default function ContactSocialsPage() {
                 </h3>
                 <p className="text-sm text-slate-300 max-w-md mx-auto">
                   {status === 'sent'
-                    ? 'Thank you for reaching out to Kamesh D. I will review your message and get back to you soon.'
+                    ? 'Thank you for reaching out to Kamesh D. Your message has been received and I will get back to you soon.'
                     : `Your default email app should open with a pre-filled message to ${PROFILE.email}.`}
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -217,6 +252,8 @@ export default function ContactSocialsPage() {
             ) : (
               <motion.form
                 key="form"
+                name="contact"
+                method="POST"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -224,6 +261,20 @@ export default function ContactSocialsPage() {
                 noValidate
                 className="space-y-4"
               >
+                <input type="hidden" name="form-name" value="contact" />
+                <p className="hidden" aria-hidden="true">
+                  <label>
+                    Don’t fill this out if you’re human:{' '}
+                    <input
+                      name="bot-field"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={form.botField}
+                      onChange={(e) => setForm({ ...form, botField: e.target.value })}
+                    />
+                  </label>
+                </p>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="contact-name" className="block text-xs font-semibold text-slate-300 mb-1.5">
@@ -231,6 +282,7 @@ export default function ContactSocialsPage() {
                     </label>
                     <input
                       id="contact-name"
+                      name="name"
                       type="text"
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -246,6 +298,7 @@ export default function ContactSocialsPage() {
                     </label>
                     <input
                       id="contact-email"
+                      name="email"
                       type="email"
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -262,6 +315,7 @@ export default function ContactSocialsPage() {
                   </label>
                   <input
                     id="contact-subject"
+                    name="subject"
                     type="text"
                     value={form.subject}
                     onChange={(e) => setForm({ ...form, subject: e.target.value })}
@@ -277,6 +331,7 @@ export default function ContactSocialsPage() {
                   </label>
                   <textarea
                     id="contact-message"
+                    name="message"
                     rows={4}
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
@@ -311,7 +366,7 @@ export default function ContactSocialsPage() {
                   ) : (
                     <>
                       <Send className="w-4 h-4" />
-                      <span>{WEB3FORMS_KEY ? 'Send Message' : 'Compose Email to Kamesh'}</span>
+                      <span>Send Message</span>
                     </>
                   )}
                 </motion.button>
